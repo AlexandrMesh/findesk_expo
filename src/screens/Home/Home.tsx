@@ -7,6 +7,7 @@ import { IPortfolio } from '~types/portfolio';
 import numberToLocalString from '~utils/numberToLocalString';
 import AnimatedRefreshButton from '~UI/AnimatedRefreshButton';
 import { IAsset } from '~types/asset';
+import { scheduleInterstitialPreload } from '~ads/assetInterstitial';
 import All from './Assets/All';
 import styles from './styles';
 
@@ -41,6 +42,8 @@ const Home = ({ assets, selectedPortfolio, showPortfolioModal, portfolioCost, pr
       loadData();
     }
   }, [handleRefreshAssets, assets.length, selectedPortfolio.id]);
+
+  useEffect(() => scheduleInterstitialPreload(), []);
 
   return (
     <View style={styles.wrapper}>

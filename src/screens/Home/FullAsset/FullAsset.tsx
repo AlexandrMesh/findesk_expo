@@ -10,6 +10,7 @@ import i18n from '~translations/i18n';
 import { SECONDARY } from '~constants/themes';
 import showRelativeDate from '~utils/relativeDate';
 import numberToLocalString from '~utils/numberToLocalString';
+import { calcDealTotal } from '~utils/dealTotal';
 import { ADD_ASSET_ROUTE } from '~constants/routes';
 import { CRYPTOCURRENCY, STOCK } from '~constants/assets';
 import { IPurchase } from '~types/purchase';
@@ -167,23 +168,35 @@ const FullTask = ({ asset, removeAsset, sectionedPurchases, selectSuggestedAsset
             <SectionList
               initialNumToRender={30}
               sections={sectionedPurchases}
-              renderItem={({ item }) => (
-                <View style={styles.purchase}>
-                  <View style={styles.createdColumn}>
-                    <Text style={styles.purchaseItem}>{new Date(item.created_at).toLocaleTimeString(i18n.language)}</Text>
+              renderItem={({ item }) => {
+                const dealTotal = calcDealTotal(item.count, item.price || 0);
+                const valueStyle = item.count > 0 ? styles.increased : styles.decreased;
+                return (
+                  <View style={styles.purchase}>
+                    <View style={styles.purchaseRow}>
+                      <View style={styles.createdColumn}>
+                        <Text style={styles.purchaseItem}>{new Date(item.created_at).toLocaleTimeString(i18n.language)}</Text>
+                      </View>
+                      <View style={styles.countColumn}>
+                        <Text style={[styles.bold, styles.purchaseItem, valueStyle]}>
+                          {t('common:count', { value: numberToLocalString(item.count, 5) })}
+                        </Text>
+                      </View>
+                      <View style={styles.priceColumn}>
+                        <Text style={[styles.bold, styles.purchaseItem, valueStyle]}>
+                          {t('common:price', { price: numberToLocalString(item.price || 0, item.price < 0.1 ? 5 : 2) })}
+                        </Text>
+                      </View>
+                    </View>
+                    <View style={styles.dealTotalRow}>
+                      <Text style={styles.dealTotalLabel}>{`${t('common:costTitle')}:`}</Text>
+                      <Text style={[styles.bold, styles.dealTotalValue, valueStyle]}>
+                        {t('common:price', { price: numberToLocalString(dealTotal, dealTotal < 0.1 ? 5 : 2) })}
+                      </Text>
+                    </View>
                   </View>
-                  <View style={styles.countColumn}>
-                    <Text style={[styles.bold, styles.purchaseItem, item.count > 0 ? styles.increased : styles.decreased]}>
-                      {t('common:count', { value: numberToLocalString(item.count, 5) })}
-                    </Text>
-                  </View>
-                  <View style={styles.priceColumn}>
-                    <Text style={[styles.bold, styles.purchaseItem, item.count > 0 ? styles.increased : styles.decreased]}>
-                      {t('common:price', { price: numberToLocalString(item.price || 0, item.price < 0.1 ? 5 : 2) })}
-                    </Text>
-                  </View>
-                </View>
-              )}
+                );
+              }}
               renderSectionHeader={({ section }) => (
                 <View style={styles.stickyHeader}>
                   <View style={styles.headerTitle}>

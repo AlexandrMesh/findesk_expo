@@ -125,13 +125,36 @@ export default StyleSheet.create({
   },
   purchase: {
     display: 'flex',
-    padding: 15,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    padding: 12,
+    flexDirection: 'column',
     borderWidth: 1,
     borderColor: colors.neutral_medium,
     borderRadius: 5,
     marginVertical: 5
+  },
+  purchaseRow: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  dealTotalRow: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: colors.neutral_medium,
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  dealTotalLabel: {
+    fontSize: 14,
+    color: colors.neutral_medium
+  },
+  dealTotalValue: {
+    fontSize: 16,
+    color: colors.neutral_light
   },
   purchaseItem: {
     fontSize: 16,

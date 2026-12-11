@@ -80,6 +80,29 @@ export default StyleSheet.create({
   bottomBlock: {
     marginBottom: 40
   },
+  dealTotalPreview: {
+    marginTop: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.primary_medium_light,
+    backgroundColor: colors.primary_dark,
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  dealTotalPreviewLabel: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: colors.neutral_light
+  },
+  dealTotalPreviewValue: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: colors.primary_medium_light
+  },
   labelWrapper: {
     display: 'flex',
     flex: 1

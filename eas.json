@@ -20,6 +20,7 @@
       "distribution": "internal",
       "prebuildCommand": "expo prebuild --clean",
       "channel": "preview",
+      "autoIncrement": true,
       "android": {
         "buildType": "apk"
       }
@@ -41,5 +42,3 @@
     }
   }
 }
-
-

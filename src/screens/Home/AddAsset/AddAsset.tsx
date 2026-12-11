@@ -17,6 +17,8 @@ import Spinner from '~UI/Spinner/Spinner';
 import { IPortfolio } from '~types/portfolio';
 import { showLocalDate } from '~utils/relativeDate';
 import numberToLocalString from '~utils/numberToLocalString';
+import { calcDealTotal } from '~utils/dealTotal';
+import { maybeInterstitialAfterAssetSave } from '~ads/assetInterstitial';
 import { HOME_ROUTE } from '~constants/routes';
 import { COUNT_MAX_LENGTH, MAX_ADDED_ASSETS_COUNT, PRICE_MAX_LENGTH, PURCHASE_TYPE, SELLING_TYPE } from '~constants/assets';
 import styles from './styles';
@@ -109,7 +111,14 @@ const AddAsset = ({
     return !error;
   };
 
-  const handleAddAsset = () => {
+  const dealPreviewTotal = (() => {
+    const qty = parseNumber(count);
+    const unit = parseNumber(price);
+    if (!qty || !unit || qty <= 0 || unit <= 0) return null;
+    return calcDealTotal(qty, unit);
+  })();
+
+  const handleAddAsset = async () => {
     const isValid = validateCount() && validatePrice();
     if (isValid) {
       const countWeHave = existingAsset?.count || 0;
@@ -153,6 +162,7 @@ const AddAsset = ({
       });
       navigation.goBack();
       setIsAssetAdding(false);
+      await maybeInterstitialAfterAssetSave();
     }
   };
 
@@ -297,6 +307,17 @@ const AddAsset = ({
                   inputMode='numeric'
                 />
               </View>
+
+              {dealPreviewTotal != null ? (
+                <View style={styles.dealTotalPreview}>
+                  <Text style={styles.dealTotalPreviewLabel}>{t('common:costTitle')}</Text>
+                  <Text style={styles.dealTotalPreviewValue}>
+                    {t('common:price', {
+                      price: numberToLocalString(dealPreviewTotal, dealPreviewTotal < 0.1 ? 5 : 2)
+                    })}
+                  </Text>
+                </View>
+              ) : null}
 
               <View style={styles.bottomBlock}>
                 <Text style={styles.h2}>{t('asset:dateTitle')}</Text>

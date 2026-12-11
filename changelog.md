@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.0.2] - 2026-12-11
+
+### Added
+
+- Deal total (quantity × unit price) on each purchase/sale row and a live total preview when adding a position.
+- Yandex interstitial after a successful purchase/sale save (unit `R-M-18836160-2`, 120s cooldown + soft preload).
+- `withYandexAdsMaven` (maven.yandex.net) and `withOptionalHardwareFeatures` (portrait/wifi optional).
+- Android R8 minify + resource shrink via `expo-build-properties`.
+
+### Changed
+
+- Bumped `yandex-mobile-ads` to `@latest` (8.7.0); removed obsolete 7.16.0 patch.
+- Banner uses SDK 8 plain `adRequest={{ adUnitId }}` (no AdRequest double-wrap).
+
 ## [3.0.1] - 2025-03-02
 
 ### Added
